@@ -3,75 +3,83 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#F6A5C0">
 <title>Mie Ayam &amp; Pangsit Gemoy</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700&family=Nunito+Sans:wght@400;600&display=swap" rel="stylesheet">
 <style>
   :root {
+    --pink: #F6A5C0;
+    --pink-muda: #FFE3EC;
+    --pink-tua: #C2336F;
     --kuah: #F2B632;
-    --sambal: #B8321F;
     --sawi: #2E6B3C;
-    --tinta: #221E1A;
-    --mangkuk: #FCFBF7;
-    --garis: #E3DBC8;
-    --abu: #6B645B;
+    --tinta: #3A1F2B;
+    --krem: #FFF8FA;
+    --garis: #F2CBD9;
+    --abu: #7A5C69;
   }
   * { box-sizing: border-box; }
   body {
-    margin: 0;
-    background: var(--mangkuk);
-    color: var(--tinta);
-    font-family: "Nunito Sans", system-ui, sans-serif;
-    line-height: 1.5;
+    margin: 0; background: var(--krem); color: var(--tinta);
+    font-family: "Nunito Sans", system-ui, sans-serif; line-height: 1.5;
   }
-  h1, h2 { font-family: "Baloo 2", system-ui, sans-serif; margin: 0; line-height: 1.15; }
-  header { background: var(--kuah); padding: 28px 20px 24px; }
+  h1, h2 { font-family: "Baloo 2", system-ui, sans-serif; margin: 0; line-height: 1.12; }
   .wrap { max-width: 960px; margin: 0 auto; }
-  h1 { font-size: clamp(2rem, 7vw, 3.2rem); font-weight: 700; }
-  header p { margin: 8px 0 0; max-width: 46ch; }
-  #status { margin-top: 12px; font-weight: 600; }
+
+  header { background: var(--pink); padding: 28px 20px; }
+  .hero { display: grid; gap: 20px; align-items: center; }
+  @media (min-width: 760px) { .hero { grid-template-columns: 3fr 2fr; } }
+  h1 { font-size: clamp(2.1rem, 7vw, 3.4rem); font-weight: 700; }
+  .hero p { margin: 10px 0 0; max-width: 44ch; }
+  #status { margin-top: 14px; font-weight: 600; }
   #status::before {
     content: ""; display: inline-block; width: 10px; height: 10px;
     border-radius: 50%; background: var(--abu); margin-right: 8px;
   }
   #status.buka::before { background: var(--sawi); }
-  main.wrap {
-    display: grid; gap: 24px; padding: 24px 20px 40px;
-    grid-template-columns: 1fr;
+  .visual { position: relative; width: 100%; max-width: 300px; margin: 0 auto; }
+  .visual svg { display: block; width: 100%; height: auto; }
+  .visual img {
+    position: absolute; inset: 0; width: 100%; height: 100%;
+    object-fit: cover; border-radius: 28px; border: 4px solid #fff;
   }
+
+  main.wrap { display: grid; gap: 24px; padding: 24px 20px 40px; grid-template-columns: 1fr; }
   @media (min-width: 800px) { main.wrap { grid-template-columns: 5fr 6fr; align-items: start; } }
 
-  .menu h2, .chat h2 { font-size: 1.5rem; margin-bottom: 8px; }
-  .menu h2:not(:first-child) { margin-top: 22px; }
+  .menu { background: #fff; border: 2px solid var(--garis); border-radius: 20px; padding: 18px 18px 14px; }
+  .menu h2, .chat h2 { font-size: 1.5rem; margin-bottom: 6px; }
+  .menu h2:not(:first-child) { margin-top: 18px; }
   ul.daftar { list-style: none; margin: 0; padding: 0; }
   ul.daftar li { display: flex; align-items: baseline; padding: 6px 0; }
   .titik { flex: 1; border-bottom: 2px dotted var(--garis); margin: 0 8px; }
-  .harga { font-weight: 600; color: var(--sambal); white-space: nowrap; }
+  .harga { font-weight: 600; color: var(--pink-tua); white-space: nowrap; }
 
-  .chat { background: #fff; border: 1px solid var(--garis); border-radius: 14px; padding: 16px; }
+  .chat { background: #fff; border: 2px solid var(--garis); border-radius: 20px; padding: 18px; }
   #log {
     height: 340px; overflow-y: auto; display: flex; flex-direction: column;
     gap: 10px; padding: 4px 2px 12px;
   }
-  .msg { max-width: 85%; padding: 9px 13px; border-radius: 14px; white-space: pre-wrap; overflow-wrap: anywhere; }
-  .bot { background: var(--mangkuk); border: 1px solid var(--garis); align-self: flex-start; border-bottom-left-radius: 4px; }
-  .user { background: var(--sambal); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
-  .galat { background: #fff; border: 1px solid var(--sambal); color: var(--sambal); align-self: flex-start; }
+  .msg { max-width: 85%; padding: 9px 13px; border-radius: 16px; white-space: pre-wrap; overflow-wrap: anywhere; }
+  .bot { background: var(--pink-muda); align-self: flex-start; border-bottom-left-radius: 4px; }
+  .user { background: var(--pink-tua); color: #fff; align-self: flex-end; border-bottom-right-radius: 4px; }
+  .galat { background: #fff; border: 1px solid var(--pink-tua); color: var(--pink-tua); align-self: flex-start; }
   #saran { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 12px; }
   #saran button {
     font: inherit; font-size: 0.9rem; background: #fff; color: var(--tinta);
-    border: 1px solid var(--tinta); border-radius: 999px; padding: 5px 12px; cursor: pointer;
+    border: 1.5px solid var(--pink-tua); border-radius: 999px; padding: 5px 12px; cursor: pointer;
   }
-  #saran button:hover { background: var(--kuah); }
+  #saran button:hover { background: var(--pink-muda); }
   form { display: flex; gap: 8px; }
   input[type="text"] {
     flex: 1; min-width: 0; font: inherit; padding: 10px 12px;
-    border: 1px solid var(--abu); border-radius: 10px; background: #fff;
+    border: 1.5px solid var(--abu); border-radius: 12px; background: #fff; color: var(--tinta);
   }
   #kirim {
-    font: inherit; font-weight: 600; background: var(--sambal); color: #fff;
-    border: 0; border-radius: 10px; padding: 10px 18px; cursor: pointer;
+    font: inherit; font-weight: 600; background: var(--pink-tua); color: #fff;
+    border: 0; border-radius: 12px; padding: 10px 18px; cursor: pointer;
   }
   #kirim:disabled { opacity: .5; cursor: not-allowed; }
   :focus-visible { outline: 3px solid var(--tinta); outline-offset: 2px; }
@@ -80,10 +88,42 @@
 </head>
 <body>
 <header>
-  <div class="wrap">
-    <h1>Mie Ayam &amp; Pangsit Gemoy</h1>
-    <p>Tanya menu, harga, dan jam buka ke asisten kami.</p>
-    <div id="status">Jam buka 10.00 sampai 22.00</div>
+  <div class="wrap hero">
+    <div>
+      <h1>Mie Ayam &amp; Pangsit Gemoy</h1>
+      <p>Tanya menu, harga, dan jam buka ke asisten kami.</p>
+      <div id="status">Jam buka 10.00 sampai 22.00</div>
+    </div>
+    <div class="visual">
+      <svg viewBox="0 0 320 270" role="img" aria-label="Ilustrasi semangkuk mie ayam dan pangsit">
+        <g fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round" opacity=".8">
+          <path d="M112 62c-14-14 14-26 0-42"/><path d="M160 56c-14-14 14-26 0-42"/><path d="M208 62c-14-14 14-26 0-42"/>
+        </g>
+        <path d="M36 128C36 214 98 252 160 252S284 214 284 128Z" fill="#C2336F"/>
+        <path d="M42 156C110 180 210 180 278 156" fill="none" stroke="#FFE3EC" stroke-width="8" stroke-linecap="round"/>
+        <ellipse cx="160" cy="128" rx="124" ry="26" fill="#FFE3EC"/>
+        <ellipse cx="160" cy="128" rx="110" ry="19" fill="#F2B632"/>
+        <path d="M72 126C84 66 236 66 248 126C218 142 102 142 72 126Z" fill="#F7CB5B"/>
+        <g fill="none" stroke="#DFA01C" stroke-width="4" stroke-linecap="round">
+          <path d="M92 112c14-8 24 8 38 0s24 8 38 0 24 8 38 0"/>
+          <path d="M100 126c14-8 24 8 38 0s24 8 38 0 24 8 34 0"/>
+        </g>
+        <g fill="#9A5B34">
+          <rect x="112" y="84" width="20" height="16" rx="5" transform="rotate(-12 122 92)"/>
+          <rect x="138" y="76" width="20" height="16" rx="5" transform="rotate(8 148 84)"/>
+        </g>
+        <g fill="#2E6B3C">
+          <ellipse cx="176" cy="82" rx="14" ry="7" transform="rotate(-25 176 82)"/>
+          <ellipse cx="190" cy="94" rx="12" ry="6" transform="rotate(15 190 94)"/>
+        </g>
+        <path d="M200 112c0-16 36-16 36 0c0 6-8 10-18 10s-18-4-18-10z" fill="#FFF8FA" stroke="#E7C9A5" stroke-width="3"/>
+        <circle cx="128" cy="192" r="5.5" fill="#3A1F2B"/><circle cx="192" cy="192" r="5.5" fill="#3A1F2B"/>
+        <path d="M148 200q12 12 24 0" fill="none" stroke="#3A1F2B" stroke-width="4" stroke-linecap="round"/>
+        <circle cx="106" cy="204" r="9" fill="#F6A5C0" opacity=".85"/><circle cx="214" cy="204" r="9" fill="#F6A5C0" opacity=".85"/>
+      </svg>
+      <!-- Foto asli: taruh file di folder foto/hero.jpg, otomatis menggantikan ilustrasi -->
+      <img src="foto/hero.jpg" alt="Semangkuk mie ayam Gemoy" onerror="this.remove()">
+    </div>
   </div>
 </header>
 
