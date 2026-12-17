@@ -218,7 +218,7 @@
   form.addEventListener('submit', function (e) { e.preventDefault(); kirimPesan(isi.value); });
 
   tambah('Halo, selamat datang di Mie Ayam & Pangsit Gemoy. Mau tanya menu, harga, atau jam buka?', 'bot');
-  ['Ada menu apa saja?', 'Yang paling murah apa?', 'Mie ayam ditambah bakso jadi berapa?', 'Buka sampai jam berapa?']
+  ['Ada menu apa saja?', 'Yang paling murah apa?', 'Mie ayam ditambah bakso jadi berapa?', 'Uang 30 ribu bisa pesan apa?', 'Kami berempat, budget 100 ribu', 'Bedanya mie, kwetiau, dan bihun?', 'Cocok makan apa kalau lagi hujan?', 'Buatkan paket hemat dong', 'Kenapa namanya Gemoy?', 'Buka sampai jam berapa?'].sort(function () { return Math.random() - 0.5; }).slice(0, 5)
     .forEach(function (t) {
       const b = document.createElement('button');
       b.type = 'button';
